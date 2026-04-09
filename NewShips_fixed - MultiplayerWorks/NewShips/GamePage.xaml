@@ -1,0 +1,233 @@
+﻿<Page x:Class="NewShips.GamePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:NewShips"
+      mc:Ignorable="d"
+      d:DesignHeight="720" d:DesignWidth="1280"
+      Background="#FF0D1117"
+      Title="GamePage">
+
+    <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="/Photos/warthunder3.jpg" Stretch="UniformToFill" Opacity="0.12"/>
+        </Grid.Background>
+
+        <Grid Margin="14">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- STATUS BAR -->
+            <Border Grid.Row="0" Background="#FF12161F" BorderBrush="#FF2A3040"
+                    BorderThickness="1" Padding="16,10" Margin="0,0,0,12">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Ellipse x:Name="StatusDot" Width="10" Height="10"
+                                 Fill="#FFC8A96E" Margin="0,0,10,0"/>
+                        <TextBlock x:Name="StatusLabel"
+                                   Text="WAITING FOR OPPONENT..."
+                                   Foreground="#FFC8A96E" FontSize="14" FontWeight="Bold"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                        <TextBlock Text="VS  " Foreground="#FF4A5A6A"
+                                   FontSize="14" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="OpponentLabel" Text="—"
+                                   Foreground="White" FontSize="14" FontWeight="Bold"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- MAIN AREA -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="220"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- YOUR BOARD -->
+                <Border Grid.Column="0" Style="{StaticResource NavalPanel}" Margin="0,0,8,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="YOUR FLEET"
+                                   Style="{StaticResource PanelTitle}"/>
+                        <Viewbox Grid.Row="1" Stretch="Uniform"
+                                 HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <Grid x:Name="MyBoardHost"/>
+                        </Viewbox>
+                    </Grid>
+                </Border>
+
+                <!-- ENEMY BOARD -->
+                <Border Grid.Column="1" Style="{StaticResource NavalPanel}" Margin="0,0,8,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="ENEMY WATERS — SELECT TARGET"
+                                   Style="{StaticResource PanelTitle}"/>
+                        <Viewbox Grid.Row="1" Stretch="Uniform"
+                                 HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <Grid x:Name="EnemyBoardHost"/>
+                        </Viewbox>
+                    </Grid>
+                </Border>
+
+                <!-- SIDEBAR -->
+                <StackPanel Grid.Column="2">
+
+                    <!-- Fleet status -->
+                    <Border Style="{StaticResource NavalPanel}" Margin="0,0,0,8">
+                        <StackPanel>
+                            <TextBlock Text="FLEET STATUS" Style="{StaticResource PanelTitle}"/>
+                            <StackPanel x:Name="FleetStatusPanel"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Combat log -->
+                    <Border Style="{StaticResource NavalPanel}" Margin="0,0,0,8">
+                        <StackPanel>
+                            <TextBlock Text="COMBAT LOG" Style="{StaticResource PanelTitle}"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                                    <TextBlock x:Name="HitsLabel" Text="0"
+                                               Foreground="#FFC8A96E" FontSize="28" FontWeight="Bold"
+                                               HorizontalAlignment="Center"/>
+                                    <TextBlock Text="HITS" Foreground="#FF4A5A6A"
+                                               FontSize="10" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                                    <TextBlock x:Name="MissesLabel" Text="0"
+                                               Foreground="#FF4A8AB4" FontSize="28" FontWeight="Bold"
+                                               HorizontalAlignment="Center"/>
+                                    <TextBlock Text="MISSES" Foreground="#FF4A5A6A"
+                                               FontSize="10" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                                    <TextBlock x:Name="SunkLabel" Text="0"
+                                               Foreground="#FFC84040" FontSize="28" FontWeight="Bold"
+                                               HorizontalAlignment="Center"/>
+                                    <TextBlock Text="SUNK" Foreground="#FF4A5A6A"
+                                               FontSize="10" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Fire button -->
+                    <Button x:Name="FireButton"
+                            Content="FIRE!"
+                            Style="{StaticResource FireButton}"
+                            Height="52" FontSize="20"
+                            IsEnabled="False"
+                            Click="Fire_Click"
+                            Margin="0,0,0,8"/>
+
+                    <!-- Chat -->
+                    <Border Style="{StaticResource NavalPanel}">
+                        <StackPanel>
+                            <TextBlock Text="COMMS" Style="{StaticResource PanelTitle}"/>
+                            <Border Background="#FF0D1117" BorderBrush="#FF1E2535"
+                                    BorderThickness="1" Height="130" Margin="0,0,0,6">
+                                <ScrollViewer x:Name="ChatScroll" VerticalScrollBarVisibility="Auto">
+                                    <StackPanel x:Name="ChatPanel" Margin="8"/>
+                                </ScrollViewer>
+                            </Border>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="#FF0D1117"
+                                        BorderBrush="#FF1E2535" BorderThickness="1">
+                                    <TextBox x:Name="ChatInput"
+                                             Background="Transparent" Foreground="#FFC8A96E"
+                                             BorderThickness="0" Padding="8,5"
+                                             FontSize="13"
+                                             KeyDown="ChatInput_KeyDown"/>
+                                </Border>
+                                <Button Grid.Column="1" Content="SEND"
+                                        Style="{StaticResource ChatButton}"
+                                        Margin="5,0,0,0"
+                                        Click="SendChat_Click"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                </StackPanel>
+            </Grid>
+
+            <!-- FOOTER -->
+            <Grid Grid.Row="2" Margin="0,12,0,0">
+                <Button Content="SURRENDER"
+                        Style="{StaticResource FireButton}"
+                        Background="#FF1A0E0E" BorderBrush="#FF5A2A2A"
+                        Foreground="#FF8A4A4A"
+                        Width="160" Height="40" FontSize="13"
+                        HorizontalAlignment="Left"
+                        Click="Surrender_Click"/>
+            </Grid>
+            <!-- WAITING OVERLAY -->
+            <Grid x:Name="WaitingOverlay" Grid.RowSpan="3"
+      Background="#CC000000" Visibility="Collapsed">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="FLEET DEPLOYED"
+                   Foreground="#FFC8A96E" FontSize="28" FontWeight="Bold"
+                   HorizontalAlignment="Center" Margin="0,0,0,12"/>
+                    <TextBlock Text="Waiting for opponent to deploy their fleet..."
+                   Foreground="#FF6A7A8A" FontSize="16"
+                   HorizontalAlignment="Center" Margin="0,0,0,28"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Ellipse x:Name="Dot1" Width="12" Height="12"
+                     Fill="#FFC8A96E" Margin="6,0"/>
+                        <Ellipse x:Name="Dot2" Width="12" Height="12"
+                     Fill="#FFC8A96E" Margin="6,0" Opacity="0.3"/>
+                        <Ellipse x:Name="Dot3" Width="12" Height="12"
+                     Fill="#FFC8A96E" Margin="6,0" Opacity="0.3"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+            <!-- GAME OVER OVERLAY -->
+            <Grid x:Name="GameOverOverlay" Grid.RowSpan="3"
+                  Background="#CC000000" Visibility="Collapsed">
+                <Viewbox Stretch="Uniform" MaxWidth="500" MaxHeight="320"
+                         HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Border Width="440" Background="#FF12161F" BorderBrush="#FFC8A96E"
+                            BorderThickness="1" Padding="48,40">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock x:Name="GameOverTitle"
+                                       Text="VICTORY" Foreground="#FFC8A96E"
+                                       FontSize="56" FontWeight="Bold"
+                                       HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                            <TextBlock x:Name="GameOverSub"
+                                       Text="" Foreground="#FF6A7A8A"
+                                       FontSize="16" HorizontalAlignment="Center"
+                                       Margin="0,0,0,28" TextWrapping="Wrap"
+                                       MaxWidth="360" TextAlignment="Center"/>
+                            <Button Content="RETURN TO MENU"
+                                    Style="{StaticResource FireButton}"
+                                    Width="220" Height="48" FontSize="16"
+                                    Click="ReturnToMenu_Click"/>
+                        </StackPanel>
+                    </Border>
+                </Viewbox>
+            </Grid>
+
+        </Grid>
+    </Grid>
+</Page>

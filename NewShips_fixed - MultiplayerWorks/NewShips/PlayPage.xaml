@@ -1,0 +1,169 @@
+﻿<Page x:Class="NewShips.PlayPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:NewShips"
+      mc:Ignorable="d"
+      d:DesignHeight="720" d:DesignWidth="1280"
+      Title="PlayPage">
+
+    <Grid x:Name="MainGrid">
+        <Grid.Background>
+            <ImageBrush ImageSource="/Photos/warthunder2.1.png" Stretch="UniformToFill"/>
+        </Grid.Background>
+
+        <Grid.ColumnDefinitions>
+            <!-- Left content area -->
+            <ColumnDefinition Width="*"/>
+            <!-- Right sidebar — always 18% of window -->
+            <ColumnDefinition Width="0.18*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ── LEFT AREA ── -->
+        <Grid Grid.Column="0">
+
+            <!-- Commander banner top-left -->
+            <Border VerticalAlignment="Top" HorizontalAlignment="Left"
+                    Margin="28,28,0,0" Padding="20,12"
+                    Background="#AA0D1117" BorderBrush="#FF2A3040" BorderThickness="1">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="COMMANDER: "
+                               Foreground="#FF6A7A8A" FontSize="16" FontWeight="Bold"
+                               VerticalAlignment="Center"/>
+                    <TextBlock x:Name="UsernameLabel" Text="—"
+                               Foreground="#FFC8A96E" FontSize="17" FontWeight="Bold"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Battle record bottom-left -->
+            <Border VerticalAlignment="Bottom" HorizontalAlignment="Left"
+                    Margin="28,0,0,28" Padding="20,16"
+                    Background="#AA0D1117" BorderBrush="#FF2A3040" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="BATTLE RECORD"
+                               Foreground="#FF6A7A8A" FontSize="12" FontWeight="Bold"
+                               Margin="0,0,0,10"/>
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel Margin="0,0,30,0">
+                            <TextBlock x:Name="WinsLabel" Text="0"
+                                       Foreground="#FFC8A96E" FontSize="36" FontWeight="Bold"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="WINS" Foreground="#FF4A5A6A"
+                                       FontSize="11" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,30,0">
+                            <TextBlock x:Name="LossesLabel" Text="0"
+                                       Foreground="#FFC84040" FontSize="36" FontWeight="Bold"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="LOSSES" Foreground="#FF4A5A6A"
+                                       FontSize="11" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock x:Name="WinRateLabel" Text="0%"
+                                       Foreground="#FF6AAA6A" FontSize="36" FontWeight="Bold"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="WIN RATE" Foreground="#FF4A5A6A"
+                                       FontSize="11" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- PlayMenu overlay -->
+            <local:PlayMenu x:Name="PlayMenuControl" Visibility="Collapsed"/>
+        </Grid>
+
+        <!-- ── RIGHT SIDEBAR ── -->
+        <Grid Grid.Column="1">
+
+            <!-- Red gradient background fills entire sidebar -->
+            <Rectangle>
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#550000" Offset="0.0"/>
+                        <GradientStop Color="#CC0000" Offset="0.5"/>
+                        <GradientStop Color="#550000" Offset="1.0"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+                <Rectangle.Effect>
+                    <DropShadowEffect Color="Black" BlurRadius="40" ShadowDepth="0" Opacity="0.9"/>
+                </Rectangle.Effect>
+            </Rectangle>
+
+            <!-- Viewbox fills the ENTIRE sidebar height/width and scales content inside -->
+            <Viewbox Stretch="Uniform"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     Margin="0">
+
+                <!-- Fixed inner canvas — Viewbox scales THIS to fit the sidebar -->
+                <StackPanel Width="200" Height="600"
+                            Orientation="Vertical"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+
+                    <!-- Spacer top -->
+                    <StackPanel.Resources>
+                        <Style TargetType="Button" BasedOn="{StaticResource MenuButton}">
+                            <Setter Property="Width"  Value="180"/>
+                            <Setter Property="Height" Value="56"/>
+                            <Setter Property="FontSize" Value="20"/>
+                            <Setter Property="Margin" Value="0,0,0,12"/>
+                        </Style>
+                    </StackPanel.Resources>
+
+                    <!-- Title -->
+                    <TextBlock Text="Battle"
+                               FontSize="52" FontWeight="Bold"
+                               Foreground="White"
+                               HorizontalAlignment="Center"
+                               Margin="0,40,0,-20">
+                        <TextBlock.Effect>
+                            <DropShadowEffect Color="Black" BlurRadius="15" ShadowDepth="0" Opacity="0.9"/>
+                        </TextBlock.Effect>
+                    </TextBlock>
+                    <TextBlock Text="Thunder"
+                               FontSize="36" FontWeight="Bold"
+                               Foreground="White"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,40">
+                        <TextBlock.Effect>
+                            <DropShadowEffect Color="Black" BlurRadius="15" ShadowDepth="0" Opacity="0.9"/>
+                        </TextBlock.Effect>
+                    </TextBlock>
+
+                    <!-- Buttons -->
+                    <Button Content="PLAY"  Click="PlayButton_Click"/>
+                    <Button Content="VS AI" Click="PlayAIButton_Click"/>
+                    <Button Content="STATS" Click="StatsButton_Click"/>
+                    <Button Content="QUIT"  Click="QuitButton_Click"/>
+
+                    <!-- Icon buttons -->
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Center"
+                                Margin="0,20,0,0">
+                        <Button Width="48" Height="48"
+                                Background="Transparent"
+                                BorderBrush="Transparent"
+                                BorderThickness="0"
+                                Margin="0,0,12,0"
+                                Style="{x:Null}">
+                            <Image Source="/Photos/shopping-cart (1).png" Stretch="Uniform"/>
+                        </Button>
+                        <Button Width="48" Height="48"
+                                Background="Transparent"
+                                BorderBrush="Transparent"
+                                BorderThickness="0"
+                                Style="{x:Null}">
+                            <Image Source="/Photos/logistics.png" Stretch="Uniform"/>
+                        </Button>
+                    </StackPanel>
+
+                </StackPanel>
+            </Viewbox>
+        </Grid>
+
+    </Grid>
+</Page>
